@@ -240,6 +240,42 @@ fieldset.radios legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:
 .tag.ms-good{background:var(--okbg);color:var(--ok)}.tag.ms-no{background:var(--soft);color:var(--muted)}.tag.ms-new,.tag.ms-maybe{background:#FFF1D6;color:#7A5300}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.ms-new,:root:not([data-theme="light"]) .tag.ms-maybe{background:#3A2E12;color:#F5D58A}}
 :root[data-theme="dark"] .tag.ms-new,:root[data-theme="dark"] .tag.ms-maybe{background:#3A2E12;color:#F5D58A}
+/* vote page */
+.vote-banner{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;background:linear-gradient(110deg,var(--navy) 0%,#1F2A7A 55%,var(--orange) 140%);border-radius:var(--r);padding:16px 20px;min-height:64px}
+.vote-banner b{display:block;font:800 18px/1.2 var(--f-display);font-stretch:112%}.vote-banner small{color:#C9D2F5;font-size:13px}
+.vb-check{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--orange);display:grid;place-items:center;font:900 26px/1 var(--f-display)}
+.vb-go{margin-left:auto;font-weight:700;white-space:nowrap}
+.v-hero{flex-direction:row;flex-wrap:wrap;align-items:center;gap:28px;background:radial-gradient(circle at 90% 10%,rgba(240,77,36,.55),transparent 45%),radial-gradient(circle at 0% 100%,rgba(91,123,255,.45),transparent 50%),var(--navy);color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px)}
+.v-hero-tx{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.v-hero h1{font-size:clamp(40px,8vw,76px);font-weight:900;line-height:.95}
+.v-hero p{margin:0;color:#D6DDF7;font-size:17px;max-width:52ch}
+.v-msg{color:#C9D2F5}
+.ballot{flex:0 1 300px;margin:0 auto;background:#fff;color:#0B1033;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.b-head{font:700 11px var(--f-mono);letter-spacing:.18em;color:#545C7A;border-bottom:2px dashed #DCE1EE;padding-bottom:8px}
+.b-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;min-height:52px}
+.b-row i{flex:none;width:30px;height:30px;border:2.5px solid #0B1033;border-radius:6px;display:grid;place-items:center;font:900 22px/1 var(--f-display);font-style:normal;color:#F04D24}
+.b-row .ln{flex:1;height:10px;border-radius:5px;background:#E8ECF8}
+.b-row.on{background:#FFF1EC;outline:2px solid #F04D24}
+.b-row.on .wm{font-size:24px}.b-row.on .wm-gr{color:#1F4FD8}
+.b-row.on i{animation:tick .6s .4s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes tick{from{transform:scale(0)}}
+.v-card{display:flex}
+.v-when{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.v-when b{display:block;font-size:18px}.v-when span{display:block;color:var(--muted)}.v-when p{margin:6px 0 0}
+.t-stub-big{width:84px;height:84px;flex:none;border-radius:18px;background:var(--orange);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t-stub-big b{font:900 34px/1 var(--f-display);font-stretch:125%;color:#fff}.t-stub-big span{font:700 12px var(--f-mono);text-transform:uppercase;letter-spacing:.12em;color:#FFE1D6}
+.v-soon{margin:0;font-weight:600}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.mem{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.mem b{display:block}.mem small{display:block;color:var(--muted);font:500 13px var(--f-mono)}.mem span{display:block;font-size:13px;font-weight:700;color:var(--orange)}
+.avatar.sm{width:52px;height:52px;font-size:22px}
+.progs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.progs li{border:2px solid var(--ink);border-radius:999px;padding:10px 16px;text-align:center;font-weight:600;background:var(--card);display:flex;align-items:center;justify-content:center;min-height:48px}
+.help.v-end::before{content:none}
+.done{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.done-i{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-height:64px}
+.done-i b{font:900 28px/1 var(--f-display);color:var(--orange);min-width:36px;text-align:center}
+.v-qr{line-height:0;border:1px solid var(--line);border-radius:12px;padding:4px;background:#fff}
 /* phone */
 @media (max-width:760px){
   .nav{display:none}.lang{margin-left:auto}
@@ -1648,6 +1684,8 @@ function firebaseBackend() {
       return db.collection('events').add(Object.assign({}, ev, { taken: 0, createdAt: Date.now() }));
     },
     deleteEvent(id) { return db.doc('events/' + id).delete(); },
+    watchVote(cb, err) { return db.doc('site/vote').onSnapshot(d => cb(d.exists ? d.data() : {}), err); },
+    saveVote(v) { return db.doc('site/vote').set(Object.assign({}, v, { updatedAt: Date.now() })); },
     async submitStartup(a) { await db.collection('startups').add(Object.assign({}, a, { owner: a.phone + ACC_DOMAIN, status: 'new', createdAt: Date.now() })); return { ok: true }; },
     watchStartups(cb, err) { return db.collection('startups').orderBy('createdAt', 'desc').onSnapshot(s => cb(s.docs.map(withId)), err); },
     watchMyStartups(phone, cb, err) { return db.collection('startups').where('owner', '==', normPhone(phone) + ACC_DOMAIN).onSnapshot(s => cb(s.docs.map(withId).sort((a, b) => b.createdAt - a.createdAt)), err); },
@@ -1749,6 +1787,8 @@ function demoBackend() {
       save(); return later();
     },
     async deleteEvent(id) { delete S.events[id]; save(); return later(); },
+    watchVote(cb) { const f = () => cb(Object.assign({}, (S.site || {}).vote || {})); subs.ev.push(f); setTimeout(f); return () => { subs.ev = subs.ev.filter(g => g !== f); }; },
+    async saveVote(v) { S.site = S.site || {}; S.site.vote = Object.assign({}, v, { updatedAt: Date.now() }); save(); return later(); },
     async submitStartup(a) { S.startups = S.startups || {}; S.startups['s' + Date.now().toString(36)] = Object.assign({}, a, { owner: a.phone + ACC_DOMAIN, status: 'new', createdAt: Date.now() }); save(); return later({ ok: true }); },
     watchMyStartups(phone, cb) { const own = normPhone(phone) + ACC_DOMAIN; const f = () => cb(Object.entries(S.startups || {}).filter(([, x]) => x.owner === own).map(([id, x]) => Object.assign({ id }, x)).sort((a, b) => b.createdAt - a.createdAt)); subs.ev.push(f); setTimeout(f); return () => { subs.ev = subs.ev.filter(g => g !== f); }; },
     watchStartupNotes(cb) { const f = () => cb(Object.assign({}, S.stNotes || {})); subs.ev.push(f); setTimeout(f); return () => { subs.ev = subs.ev.filter(g => g !== f); }; },
@@ -1847,6 +1887,20 @@ const T = {
   light: ['Kunduzgi', 'Light'], dark: ['Tungi', 'Dark'], auto: ['Avto', 'Auto'], language: ['Til', 'Language'], languageP: ['Sayt tili', 'Site language'],
   pwH: ['Parolni o‘zgartirish', 'Change password'], pwCur: ['Hozirgi parol', 'Current password'], pwNew: ['Yangi parol', 'New password'], pwOk: ['Parol o‘zgartirildi.', 'Password changed.'],
   signOut: ['Akkauntdan chiqish', 'Sign out'], adminPanel: ['Admin paneli', 'Admin panel'], profSaved: ['Ma’lumotlar saqlandi.', 'Details saved.'],
+  vote: ['Ovoz bering', 'Vote'], vK: ['UDEA talabalar kengashi saylovi', 'UDEA Student Council election'],
+  vH: ['UPgrade’ga<br>ovoz bering', 'Vote for<br>UPgrade'],
+  vP: ['Biz — UPgrade, 6 kishilik jamoa. Tadbirlar, o‘qishda yordam va startup dasturi orqali talabalar hayotini yanada qiziqarli qilyapmiz. Saylovda bizni qo‘llab-quvvatlang.', 'We are UPgrade, a team of six. Through events, study help and a startup program we make student life at UDEA more exciting. Support us in the election.'],
+  vWhen: ['Saylov', 'Election'], vSoon: ['Saylov sanasi va joyi tez orada shu yerda e’lon qilinadi.', 'The election date and place will be announced here soon.'],
+  vTeam: ['Jamoamiz', 'Our team'], vPrograms: ['Dasturlarimiz', 'Our programs'], vProgramsP: ['Saylansak, shu loyihalarni muntazam o‘tkazamiz.', 'If elected, we will run these projects regularly.'],
+  vDone: ['Allaqachon qilganlarimiz', 'What we have already done'],
+  vBook: ['Buxgalteriya kitobi — 11 bob, 249 test', 'Accounting workbook — 11 chapters, 249 quizzes'], vStartup: ['Startup: g‘oyadan MVP gacha — bepul dastur', 'Startup: idea to MVP — free program'],
+  vPast: ['o‘tkazilgan tadbir', 'events held'], vSite: ['Saytni ko‘ring', 'Explore the site'], vSiteP: ['Tadbirlarga yoziling, ball to‘plang, kitobni o‘qing.', 'Sign up for events, collect points, read the workbook.'],
+  vShare: ['Do‘stlarga ulashish', 'Share with friends'], vCopied: ['Havola nusxalandi', 'Link copied'], vFollow: ['Instagram’da kuzating', 'Follow on Instagram'],
+  vBanner: ['Saylovda UPgrade’ni qo‘llab-quvvatlang', 'Support UPgrade in the election'], vMore: ['Batafsil', 'Learn more'],
+  r_pres: ['Prezident', 'President'], r_vp: ['Vitse-prezident', 'Vice President'], r_social: ['Ijtimoiy hayot', 'Social Life'], r_edu: ['Ta’lim', 'Education'], r_pr: ['Marketing va PR', 'Marketing & PR'], r_sport: ['Sport va sog‘liq', 'Sport & Healthcare'],
+  vAdminH: ['Saylov sahifasi', 'Election page'], vDate: ['Saylov sanasi', 'Election date'], vTime: ['Vaqti', 'Time'], vPlace: ['Qayerda ovoz beriladi', 'Where to vote'],
+  vHow: ['Qanday ovoz beriladi (ixtiyoriy)', 'How to vote (optional)'], vProgList: ['Dasturlar (har birini yangi qatordan)', 'Programs (one per line)'],
+  vLink: ['Sahifa havolasi (QR kod shu manzilga)', 'Page link (the QR code points here)'],
   stK: ['Bepul dastur', 'Free program'], stH: ['Startup: g‘oyadan MVP gacha', 'Startup: from idea to MVP'],
   stP: ['G‘oyangiz bormi? UPgrade jamoasi uni birinchi ishlaydigan versiyagacha (MVP) olib borishga bepul yordam beradi. Anketani to‘ldiring, biz siz bilan bog‘lanamiz.', 'Got an idea? The UPgrade team helps you take it to a first working version (MVP) for free. Fill in the form and we will contact you.'],
   stApply: ['Ariza topshirish', 'Apply'], stFormH: ['Startup anketasi', 'Startup application'],
@@ -1882,6 +1936,7 @@ const MONTHS = { uz: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 's
 
 /* ---------- state ---------- */
 const OPEN_ST = new Set();
+let VOTE = {}, VOTE_LOADED = false;
 let MY_ST = [], myStUnsub = null, ST_NOTES = {}, notesUnsub = null;
 let STARTUPS = [], ADMIN_TAB = 'events', ST_FILTER = 'all', stUnsub = null;
 let EVENTS = [], TOP = [], IS_ADMIN = false, ROUTE = 'home', ADMIN_OPEN = null, USER = null, PROFILE = null, AUTH_TAB = 'in';
@@ -1937,6 +1992,7 @@ function pageHome() {
     <div class="help-tx"><div class="kick o">${t('helpK')}</div><h2>${t('helpH')}</h2><p>${t('helpP')}</p></div>
     <a class="btn dark big" href="workbook.html">${t('openBook')} →</a>
   </section>
+  <a class="vote-banner" href="#vote"><span class="vb-check" aria-hidden="true">✓</span><span><b>${t('vBanner')}</b><small>${t('vK')}</small></span><span class="vb-go">${t('vMore')} →</span></a>
   <section class="help st">
     <div class="help-tx"><div class="kick o">${t('stK')}</div><h2>${t('stH')}</h2><p>${t('stP')}</p></div>
     <a class="btn primary big" href="#startup">${t('stApply')} →</a>
@@ -1982,8 +2038,9 @@ function pageAdmin() {
   const list = upcoming().concat(pastEv());
   const newN = STARTUPS.filter(x => x.status === 'new').length;
   const head = `<section><div class="sec-h"><h1 class="pg">${t('admin')}</h1><div class="row"><button class="btn primary" data-act="scan">▣ ${t('scan')}</button><button class="btn ghost" data-act="logout">${t('logout')}</button></div></div>
-    <div class="seg" role="tablist"><button role="tab" data-act="atab" data-id="events" class="${ADMIN_TAB === 'events' ? 'on' : ''}">${t('events')}</button><button role="tab" data-act="atab" data-id="startups" class="${ADMIN_TAB === 'startups' ? 'on' : ''}">${t('stAdminH')} (${STARTUPS.length})${newN ? ` <span class="dot">${newN}</span>` : ''}</button></div></section>`;
+    <div class="seg" role="tablist"><button role="tab" data-act="atab" data-id="events" class="${ADMIN_TAB === 'events' ? 'on' : ''}">${t('events')}</button><button role="tab" data-act="atab" data-id="startups" class="${ADMIN_TAB === 'startups' ? 'on' : ''}">${t('stAdminH')} (${STARTUPS.length})${newN ? ` <span class="dot">${newN}</span>` : ''}</button><button role="tab" data-act="atab" data-id="vote" class="${ADMIN_TAB === 'vote' ? 'on' : ''}">${t('vAdminH')}</button></div></section>`;
   if (ADMIN_TAB === 'startups') return head + adminStartups();
+  if (ADMIN_TAB === 'vote') return head + adminVote();
   return head + `
   <section class="card"><h2 id="evFormH">${t('newEvent')}</h2>${eventForm()}</section>
   <section><h2>${t('events')}</h2><div class="alist">${list.map(e => `<div class="arow" data-id="${esc(e.id)}">
@@ -2006,12 +2063,12 @@ function eventForm(e = {}) {
 /* ---------- shell ---------- */
 function render() {
   document.documentElement.lang = LANG;
-  const nav = [['home', 'home'], ['events', 'events'], ['tickets', 'tickets'], ['top', 'top'], ['profile', 'profile']].concat(IS_ADMIN ? [['admin', 'admin']] : []);
+  const nav = [['home', 'home'], ['vote', 'vote'], ['events', 'events'], ['tickets', 'tickets'], ['top', 'top'], ['profile', 'profile']].concat(IS_ADMIN ? [['admin', 'admin']] : []);
   $('#hdr').innerHTML = `<a class="logo" href="#home" aria-label="UPgrade">${wordmark()}<small>Council</small></a>
     <nav class="nav">${nav.map(([r, k]) => `<a href="#${r}" class="${ROUTE === r ? 'on' : ''}">${t(k)}</a>`).join('')}</nav>
     <div class="lang"><button class="${LANG === 'uz' ? 'on' : ''}" data-lang="uz">UZ</button><button class="${LANG === 'en' ? 'on' : ''}" data-lang="en">EN</button></div>`;
-  $('#tabbar').innerHTML = nav.filter(([r]) => r !== 'admin').map(([r, k]) => `<a href="#${r}" class="${ROUTE === r ? 'on' : ''}">${ICONS[r]}<span>${t(k)}</span></a>`).join('');
-  const pages = { home: pageHome, events: pageEvents, tickets: pageTickets, top: pageTop, admin: pageAdmin, profile: pageProfile, startup: pageStartup };
+  $('#tabbar').innerHTML = nav.filter(([r]) => r !== 'admin' && r !== 'vote').map(([r, k]) => `<a href="#${r}" class="${ROUTE === r ? 'on' : ''}">${ICONS[r]}<span>${t(k)}</span></a>`).join('');
+  const pages = { vote: pageVote, home: pageHome, events: pageEvents, tickets: pageTickets, top: pageTop, admin: pageAdmin, profile: pageProfile, startup: pageStartup };
   $('#main').innerHTML = (API.mode === 'demo' ? `<div class="demo">${t('demoNote')}${demoWhy()}</div>` : '') + (pages[ROUTE] || pageHome)();
   $('#ftr').innerHTML = `<div>${wordmark()} <span>${t('footer')}</span></div><button class="linkbtn" data-act="${IS_ADMIN ? 'admin' : 'login'}">⚙ ${IS_ADMIN ? t('admin') : t('iamAdmin')}</button>`;
   if (ROUTE === 'top') autoPoints();
@@ -2036,7 +2093,7 @@ const ICONS = {
   top: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
   admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-function route() { if ($('#modal')) closeModal(); const h = (location.hash || '#home').slice(1); ROUTE = ['home', 'events', 'tickets', 'top', 'admin', 'profile', 'startup'].includes(h) ? h : 'home'; render(); window.scrollTo(0, 0); }
+function route() { if ($('#modal')) closeModal(); const h = (location.hash || '#home').slice(1); ROUTE = ['home', 'events', 'tickets', 'top', 'admin', 'profile', 'startup', 'vote'].includes(h) ? h : 'home'; render(); window.scrollTo(0, 0); }
 
 /* ---------- modal ---------- */
 function modal(html, onClose) {
@@ -2191,6 +2248,57 @@ async function submitPassword() {
   msg.className = r.ok ? 'msg ok' : 'msg err';
   msg.textContent = r.ok ? t('pwOk') : t({ wrong: 'errCur', weak: 'errPass', many: 'errMany' }[r.error] || 'errNet');
   if (r.ok) { $('#pw-cur').value = ''; $('#pw-new').value = ''; }
+}
+
+/* ---------- Vote for UPgrade ---------- */
+const TEAM = [
+  ['Abrorbek', 'Corleone', 'r_pres'], ['Islomidin', 'Isa', 'r_vp'], ['Gulsevar', 'Kalix', 'r_social'],
+  ['Saidjahon', 'Jackson', 'r_edu'], ['Maftuna', 'Maftun', 'r_pr'], ['Umidbek', 'Nick', 'r_sport']
+];
+const PROGRAMS_DEFAULT = ['Business laboratory', 'MND', 'Mafia night', 'Financopedia', 'Poetra', 'Quest', 'Anti-Crime', 'Art day', 'Booklover', 'Zakovat, music quiz', 'Helpbook', 'Startup booster', 'Girlhood', 'Debate', 'Cybersport tournaments', 'Cinetime', 'Events Fair', 'MUN'];
+const VOTE_URL = () => location.href.split('#')[0] + '#vote';
+function programs() { const p = String(VOTE.programs || '').split('\n').map(x => x.trim()).filter(Boolean); return p.length ? p : PROGRAMS_DEFAULT; }
+function pageVote() {
+  const v = VOTE, dp = v.date ? dateParts(v.date) : null, past = pastEv().length;
+  const when = dp ? `<div class="v-when"><div class="t-stub-big"><b>${dp.d}</b><span>${dp.m}</span></div><div><b>${t('vWhen')}${v.time ? ' · ' + esc(v.time) : ''}</b>${v.place ? `<span>${esc(v.place)}</span>` : ''}${v.how ? `<p>${esc(v.how)}</p>` : ''}</div></div>` : `<p class="v-soon">${t('vSoon')}</p>`;
+  return `<section class="v-hero">
+      <div class="v-hero-tx"><div class="kick">${t('vK')}</div><h1>${t('vH')}</h1><p>${t('vP')}</p>
+        <div class="row"><a class="btn primary big" href="#home">${t('vSite')} →</a><button class="btn glass big" data-act="share">${t('vShare')}</button></div><p id="shareMsg" class="msg v-msg" role="status"></p></div>
+      <div class="ballot" aria-hidden="true"><div class="b-head">UDEA · ${LANG === 'en' ? 'BALLOT' : 'BYULLETEN'}</div>
+        <div class="b-row"><i></i><em class="ln"></em></div><div class="b-row on"><i>✓</i>${wordmark()}</div><div class="b-row"><i></i><em class="ln"></em></div></div>
+    </section>
+    <section class="card v-card">${when}</section>
+    <section><h2>${t('vTeam')}</h2><div class="team">${TEAM.map(([n, nick, r]) => `<div class="mem"><div class="avatar sm">${esc(n[0])}</div><div><b>${esc(n)}</b><small>“${esc(nick)}”</small><span>${t(r)}</span></div></div>`).join('')}</div></section>
+    <section><h2>${t('vPrograms')}</h2><p class="note">${t('vProgramsP')}</p><ul class="progs">${programs().map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
+    <section><h2>${t('vDone')}</h2><div class="done">
+      <a class="done-i" href="workbook.html"><b>11</b><span>${t('vBook')}</span></a>
+      <a class="done-i" href="#startup"><b>MVP</b><span>${t('vStartup')}</span></a>
+      ${past ? `<a class="done-i" href="#events"><b>${past}</b><span>${t('vPast')}</span></a>` : ''}
+    </div></section>
+    <section class="help v-end"><div class="help-tx"><div class="kick o">UPgrade Council</div><h2>${t('vSite')}</h2><p>${t('vSiteP')}</p></div>
+      <div class="row"><a class="btn dark big" href="#events">${t('events')} →</a><a class="btn ghost big" href="https://instagram.com/up_grade_udea" target="_blank" rel="noopener">${t('vFollow')}</a></div></section>`;
+}
+function adminVote() {
+  const v = VOTE;
+  return `<section class="card"><h2>${t('vAdminH')}</h2>
+    <form id="voteF" class="form">
+      <div class="two"><label>${t('vDate')}<input id="v-date" type="date" value="${esc(v.date || '')}"></label><label>${t('vTime')}<input id="v-time" type="time" value="${esc(v.time || '')}"></label></div>
+      <label>${t('vPlace')}<input id="v-place" maxlength="120" value="${esc(v.place || '')}" placeholder="1-qavat, foye"></label>
+      <label>${t('vHow')}<textarea id="v-how" rows="2" maxlength="400">${esc(v.how || '')}</textarea></label>
+      <label>${t('vProgList')}<textarea id="v-programs" rows="8" maxlength="2000">${esc(v.programs || PROGRAMS_DEFAULT.join('\n'))}</textarea></label>
+      <div class="row"><button class="btn primary">${t('save')}</button><a class="btn ghost" href="#vote">${t('vote')} →</a><span id="voteMsg" class="msg" role="status"></span></div>
+    </form>
+    <div class="setrow"><div><b>${t('vLink')}</b><small class="mono">${esc(VOTE_URL())}</small></div><div class="v-qr">${qrSVG(VOTE_URL(), 140)}</div></div></section>`;
+}
+async function submitVote() {
+  const v = id => $('#v-' + id).value.trim();
+  const data = { date: v('date'), time: v('time'), place: v('place').slice(0, 120), how: v('how').slice(0, 400), programs: v('programs').slice(0, 2000) };
+  try { await API.saveVote(data); const m = $('#voteMsg'); if (m) { m.textContent = t('saved'); m.className = 'msg ok'; } } catch (e) { console.warn(e); $('#voteMsg').textContent = t('errNet'); }
+}
+async function shareVote() {
+  const url = VOTE_URL(), msg = $('#shareMsg');
+  try { if (navigator.share) { await navigator.share({ title: 'Vote for UPgrade', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); if (msg) msg.textContent = t('vCopied') + ': ' + url; } catch (e) { if (msg) msg.textContent = url; }
 }
 
 /* ---------- startup program ---------- */
@@ -2385,6 +2493,7 @@ document.addEventListener('click', async ev => {
   else if (act === 'authtab') { AUTH_TAB = id; render(); }
   else if (act === 'theme') { LS.set('theme', id); applyTheme(id); render(); }
   else if (act === 'atab') { ADMIN_TAB = id; render(); }
+  else if (act === 'share') shareVote();
   else if (act === 'stfilter') { ST_FILTER = id; render(); }
   else if (act === 'ststatus') { await API.updateStartup(id, { status: a.dataset.v }); }
   else if (act === 'stnote') { const ta = document.querySelector(`textarea[data-note="${CSS.escape(id)}"]`); if (ta) { await API.saveStartupNote(id, ta.value.slice(0, 500)); a.textContent = '✓ ' + t('saved'); } }
@@ -2409,6 +2518,7 @@ document.addEventListener('submit', ev => {
   else if (f.id === 'profF') submitProfile();
   else if (f.id === 'pwF') submitPassword();
   else if (f.id === 'stF') submitStartup();
+  else if (f.id === 'voteF') submitVote();
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.st) { d.open ? OPEN_ST.add(d.dataset.st) : OPEN_ST.delete(d.dataset.st); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal')) closeModal(); });
@@ -2421,6 +2531,7 @@ function softRender() { // re-render on data change, but never while the user is
   renderT = setTimeout(() => { const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && !$('#modal')) return softRender(); const b = $('#board'); if (ROUTE === 'admin' && $('#evF') && $('#evF').dataset.id) return; render(); }, 60);
 }
 API.watchEvents(list => { EVENTS = list; softRender(); }, e => console.warn(e));
+API.watchVote(v => { VOTE = v || {}; VOTE_LOADED = true; if (ROUTE === 'vote' || ROUTE === 'home') softRender(); }, e => console.warn(e));
 API.watchTop(10, list => { TOP = list; const b = $('#board'); if (b) b.innerHTML = leaderboard(TOP); }, e => console.warn(e));
 API.onAuth(async st => {
   IS_ADMIN = !!st.admin; const was = USER && USER.uid; USER = st.user; if (!USER) PROFILE = null;
